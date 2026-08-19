@@ -87,7 +87,7 @@ async function onLoad() {
 
   try {
     const [users, violations, tachoFiles] = await Promise.all([
-      callApi('Get', { typeName: 'User', search: { isDriver: true } }),
+      callApi('Get', { typeName: 'User', search: {} }),
       callApi('Get', {
         typeName: 'DutyStatusViolation',
         search: {
