@@ -1,0 +1,17 @@
+{
+  "name": "Tachograph Compliance Letters",
+  "supportEmail": "",
+  "items": [
+    {
+      "page": "map",
+      "click": "https://",
+      "menuName": {
+        "en": "Tacho Compliance Letters"
+      },
+      "icon": "https://",
+      "addinUrl": "addin/index.html"
+    }
+  ],
+  "iFrameUrl": "addin/index.html",
+  "version": "1.0.0"
+}
