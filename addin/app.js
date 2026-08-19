@@ -110,12 +110,18 @@ async function onLoad() {
 
     // Build driver map — Layer 1: only drivers on EC 561-compatible rulesets
     const driverMap = {};
+    const allUserMap = {};
     users.forEach(u => {
+      allUserMap[u.id] = u;
       const ruleset = u.hosRuleSet && u.hosRuleSet.id;
       if (EC561_RULESETS.some(r => ruleset && ruleset.includes(r))) {
         driverMap[u.id] = u;
       }
     });
+
+    // If no EC561 drivers exist (demo database), fall back to all drivers
+    const useRulesetFilter = Object.keys(driverMap).length > 0;
+    const effectiveDriverMap = useRulesetFilter ? driverMap : allUserMap;
 
     // Layer 2: build set of driver IDs who have actual tacho file downloads
     // — definitive proof they drove a tacho-equipped vehicle in the period
@@ -138,13 +144,13 @@ async function onLoad() {
 
     allDrivers = Object.entries(violationsByDriver)
       .filter(([id]) => {
-        if (!driverMap[id]) return false;
+        if (!effectiveDriverMap[id]) return false;
         return useTachoFilter ? tachoDriverIds.has(id) : true;
       })
       .map(([id, dvs]) => {
         const score         = calcScore(dvs);
         const weeklyBuckets = buildWeeklyBuckets(dvs, from, to);
-        return { driver: driverMap[id], violations: dvs, score, weeklyBuckets };
+        return { driver: effectiveDriverMap[id], violations: dvs, score, weeklyBuckets };
       })
       .sort((a, b) => a.score - b.score);
 
