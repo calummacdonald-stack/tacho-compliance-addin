@@ -132,10 +132,13 @@ async function onLoad() {
       violationsByDriver[id].push(v);
     });
 
+    // If no tacho files exist in this database, fall back to EC 561 ruleset filter only
+    const useTachoFilter = tachoDriverIds.size > 0;
+
     allDrivers = Object.entries(violationsByDriver)
       .filter(([id]) => {
-        // Must pass both filters: EC 561 ruleset AND confirmed tacho file in period
-        return driverMap[id] && tachoDriverIds.has(id);
+        if (!driverMap[id]) return false;
+        return useTachoFilter ? tachoDriverIds.has(id) : true;
       })
       .map(([id, dvs]) => {
         const score         = calcScore(dvs);
