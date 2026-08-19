@@ -91,7 +91,7 @@ async function onLoad() {
       callApi('Get', {
         typeName: 'DutyStatusViolation',
         search: {
-          userSearch: { isDriver: true },
+          userSearch: {},
           fromDate: new Date(from).toISOString(),
           toDate:   new Date(to + 'T23:59:59').toISOString()
         }
