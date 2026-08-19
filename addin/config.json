@@ -1,16 +1,15 @@
 {
   "name": "Tachograph Compliance Letters",
   "supportEmail": "calummacdonald@geotab.com",
+  "version": "1.0.3",
   "items": [
     {
-      "page": "main",
+      "url": "https://calummacdonald-stack.github.io/tacho-compliance-addin/addin/index.html",
+      "path": "ActivityLink/",
       "menuName": {
         "en": "Tacho Compliance"
-      },
-      "menuId": "tachoCompliance",
-"addinUrl": "https://calummacdonald-stack.github.io/tacho-compliance-addin/addin/index.html"
+      }
     }
   ],
-  "iFrameUrl": "https://calummacdonald-stack.github.io/tacho-compliance-addin/addin/index.html",
-  "version": "1.0.2"
+  "isSigned": false
 }
