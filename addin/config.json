@@ -8,8 +8,7 @@
         "en": "Tacho Compliance"
       },
       "menuId": "tachoCompliance",
-      "icon": "https://calummacdonald-stack.github.io/tacho-compliance-addin/addin/icon.svg",
-      "addinUrl": "https://calummacdonald-stack.github.io/tacho-compliance-addin/addin/index.html"
+"addinUrl": "https://calummacdonald-stack.github.io/tacho-compliance-addin/addin/index.html"
     }
   ],
   "iFrameUrl": "https://calummacdonald-stack.github.io/tacho-compliance-addin/addin/index.html",
